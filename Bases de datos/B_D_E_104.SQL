@@ -72,3 +72,28 @@ WHERE stock > 0
 GROUP BY categoria
 HAVING COUNT(*) >= 5
 ORDER BY precio_promedio DESC;
+
+-- EJEMPLO 6 encontrar para cada cliente la fecha del primer pedido, la fecha del ultimo pedido
+-- y la cantidad de compras realizadas.
+
+SELECT cliente,
+       MIN(fecha_pedido) AS primera_compra,
+       MAX(fecha_pedido) AS ultima_compra,
+       COUNT(*) AS total_compras
+FROM t_pedido
+GROUP BY cliente;
+
+
+-- EJERCICIO 1 cuente cuanto empleado hay en cada ciudad
+
+SELECT ciudad,  
+       COUNT(*) as Personas
+FROM t_personal
+GROUP BY ciudad;
+
+
+-- EJERCICIO 2 se requiere contabilizar la cantidad de pedido que ah realizado cada cliente
+
+SELECT cliente, COUNT(total_pedido) AS total_pedidos
+FROM t_pedido
+GROUP BY cliente;
